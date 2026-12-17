@@ -1,0 +1,53 @@
+<Window x:Class="PersonalMovieLibrary.Views.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="КиноПолка — Управление каталогом"
+        Height="600" Width="900" MinHeight="500" MinWidth="700"
+        WindowStartupLocation="CenterOwner" Background="White">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="0,0,0,12">
+            <TextBlock Text="Управление каталогом фильмов" FontSize="22" FontWeight="Bold"/>
+            <TextBlock Text="Добавляй новые фильмы или выбери фильм в списке, чтобы удалить его." Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="3*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                <TextBlock Text="Фильмы в каталоге" FontWeight="Bold" Margin="0,0,0,6"/>
+                <ListBox ItemsSource="{Binding Movies}"
+                         SelectedItem="{Binding SelectedMovie, Mode=TwoWay}"
+                         DisplayMemberPath="Name" />
+                <Button Content="Удалить выбранный фильм"
+                        Command="{Binding DeleteCatalogMovieCommand}"
+                        Margin="0,8,0,0"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Добавить фильм" FontWeight="Bold" Margin="0,0,0,6"/>
+                <TextBlock Text="Название"/>
+                <TextBox Text="{Binding NewMovieName, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,8"/>
+                <TextBlock Text="Год выпуска"/>
+                <TextBox Text="{Binding NewMovieYear, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,8"/>
+                <TextBlock Text="Жанр"/>
+                <TextBox Text="{Binding NewMovieGenre, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,8"/>
+                <TextBlock Text="Режиссёр"/>
+                <TextBox Text="{Binding NewMovieDirector, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,8"/>
+                <TextBlock Text="Путь к постеру или URL"/>
+                <TextBox Text="{Binding NewMoviePoster, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,12"/>
+                <Button Content="Добавить в каталог" Command="{Binding AddCatalogMovieCommand}" HorizontalAlignment="Left"/>
+            </StackPanel>
+        </Grid>
+
+        <TextBlock Grid.Row="2" Text="{Binding Message}" Margin="0,12,0,0" TextWrapping="Wrap"/>
+    </Grid>
+</Window>

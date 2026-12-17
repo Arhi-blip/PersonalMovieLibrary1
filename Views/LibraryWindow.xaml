@@ -1,0 +1,51 @@
+<Window x:Class="PersonalMovieLibrary.Views.LibraryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Моя библиотека" Height="700" Width="1000"
+        MinHeight="550" MinWidth="780" WindowStartupLocation="CenterScreen"
+        Background="White">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel Margin="0,0,0,12">
+            <TextBlock Text="Моя библиотека" FontSize="24" FontWeight="Bold"/>
+            <TextBlock Text="Фильмы, которые ты сохранил." Margin="0,4,0,8"/>
+            <StackPanel Orientation="Horizontal">
+                <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" Width="260"/>
+                <ComboBox ItemsSource="{Binding StatusOptions}" SelectedItem="{Binding SelectedStatus}"
+                          Width="180" Margin="8,0,0,0"/>
+            </StackPanel>
+        </StackPanel>
+        <ListBox Grid.Row="1" ItemsSource="{Binding FilteredLibrary}"
+                 SelectedItem="{Binding SelectedLibraryMovie, Mode=TwoWay}"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Width="170" Margin="6">
+                        <Image Source="{Binding PosterUrl}" Height="160" Stretch="UniformToFill"/>
+                        <TextBlock Text="{Binding Name}" FontWeight="Bold" TextWrapping="Wrap" Margin="0,5,0,2"/>
+                        <TextBlock Text="{Binding Year}"/>
+                        <TextBlock Text="{Binding WatchStatus}"/>
+                        <TextBlock Text="{Binding Rating, StringFormat={}Оценка: {0}/10}"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <StackPanel Grid.Row="2" Margin="0,10,0,0">
+            <WrapPanel>
+                <Button Content="Отметить просмотренным" Command="{Binding MarkWatchedCommand}"/>
+                <Button Content="Отметить непросмотренным" Command="{Binding MarkUnwatchedCommand}"/>
+                <TextBlock Text="Оценка:" VerticalAlignment="Center" Margin="8,0,4,0"/>
+                <ComboBox ItemsSource="{Binding RatingOptions}" SelectedItem="{Binding SelectedRating}"
+                          Width="70"/>
+                <Button Content="Сохранить оценку" Command="{Binding SaveRatingCommand}"/>
+                <Button Content="Удалить" Command="{Binding RemoveFromLibraryCommand}"/>
+            </WrapPanel>
+            <TextBlock Text="{Binding Message}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+        </StackPanel>
+    </Grid>
+</Window>
